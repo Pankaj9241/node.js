@@ -19,7 +19,7 @@ TextEditingController idController=TextEditingController();
 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Payment Successfully")));
       });
       razorpay?.on(Razorpay.EVENT_PAYMENT_ERROR, (PaymentFailureResponse error){
-ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Payment erroe")));
+ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Payment error")));
       });
       razorpay?.on(Razorpay.EVENT_EXTERNAL_WALLET, (ExternalWalletResponse wallet){
 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("payment wallet")));
@@ -32,7 +32,10 @@ ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("payment walle
       appBar: AppBar(title: Text("RazorPayScreen",style: TextStyle(color: Colors.white),),backgroundColor: Colors.greenAccent,),
       body: Column(
         children: [
-          TextField(controller: idController,decoration: InputDecoration(labelText: "Add Amount",border: OutlineInputBorder(borderRadius: BorderRadius.circular(20))),),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: TextField(controller: idController,decoration: InputDecoration(labelText: "Add Amount",border: OutlineInputBorder(borderRadius: BorderRadius.circular(20))),),
+          ),
           ElevatedButton(onPressed: () {
             var amount=int.parse(idController.text)*100;
             var options = {
